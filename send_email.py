@@ -21,7 +21,7 @@ from email.message import EmailMessage
 
 import pytz
 
-from curate import check_articles, curate, summary_parts
+from curate import MAX_STORIES, select_top, summary_parts
 from main import (CURATED_FILE, clean_title, convert_entry_published_gmt_to_est,
                   get_recent_entries, load_entries)
 
@@ -91,8 +91,8 @@ def main():
     else:
         entries = get_recent_entries()
         if entries:
-            entries, _ = curate(entries)
-            entries = check_articles(entries)
+            entries = select_top(entries)
+    entries = entries[:MAX_STORIES]
     if not entries:
         # Fail the run so the missed email shows up in GitHub (and its failure notice)
         sys.exit("No entries found; not sending.")

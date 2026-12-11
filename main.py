@@ -1,140 +1,13 @@
 import feedparser
 from datetime import datetime, timedelta
 import pytz
-from difflib import SequenceMatcher
 from typing import List, Dict
 import html
 import json
 import os
+import re
 import time
-
-class NewsFilter:
-    def __init__(self):
-        # Define source tiers for more nuanced scoring
-        self.source_tiers = {
-            'tier1': {  # Original reporting, highest authority
-                'BBC', 'Reuters', 'Associated Press', 'NPR',
-                'Wall Street Journal', 'New York Times'
-            },
-            'tier2': {  # Respected specialist sources
-                'CPO Magazine', 'The Register', 'Bleeping Computer',
-                'Dark Reading', 'SecurityWeek'
-            },
-            'tier3': {  # Major news outlets
-                'Guardian', 'Independent', 'Bloomberg', 'CNBC',
-                'Washington Post'
-            }
-        }
-
-        # Keywords indicating original vs derivative coverage
-        self.original_indicators = {
-            'confirms', 'reveals', 'reports', 'announces',
-            'according to sources', 'investigation shows'
-        }
-        self.derivative_indicators = {
-            'previously reported', 'as reported by',
-            'according to reports', 'reports suggest'
-        }
-
-    def extract_source(self, entry: Dict) -> str:
-        """Extract clean source name from entry."""
-        if 'source' in entry and isinstance(entry['source'], dict):
-            return entry['source'].get('title', '').replace('.com', '')
-        return ''
-
-    def calculate_source_score(self, source: str) -> float:
-        """Calculate score based on source credibility."""
-        score = 0
-        source = source.lower()
-
-        # Score based on source tier
-        if any(s.lower() in source for s in self.source_tiers['tier1']):
-            score += 40
-        elif any(s.lower() in source for s in self.source_tiers['tier2']):
-            score += 30
-        elif any(s.lower() in source for s in self.source_tiers['tier3']):
-            score += 20
-
-        return score
-
-    def calculate_content_score(self, entry: Dict) -> float:
-        """Analyze content quality and originality."""
-        score = 0
-        title = entry.get('title', '').lower()
-        summary = entry.get('summary', '').lower()
-
-        # Check for indicators of original reporting
-        if any(indicator in title.lower() or indicator in summary.lower()
-               for indicator in self.original_indicators):
-            score += 15
-
-        # Penalize obvious aggregation/derivative content
-        if any(indicator in title.lower() or indicator in summary.lower()
-               for indicator in self.derivative_indicators):
-            score -= 10
-
-        return score
-
-    def calculate_entry_score(self, entry: Dict) -> float:
-        """Calculate overall quality score for an entry."""
-        score = 0.0
-
-        # Get source score
-        source = self.extract_source(entry)
-        score += self.calculate_source_score(source)
-
-        # Get content score
-        score += self.calculate_content_score(entry)
-
-        # Score based on timing
-        if 'published_parsed' in entry:
-            pub_time = datetime(*entry['published_parsed'][:6])
-            time_delta = (datetime.now() - pub_time).total_seconds() / 3600
-            time_score = max(24 - time_delta, 0)  # More recent is better
-            score += time_score
-
-        return score
-
-    def are_entries_similar(self, entry1: Dict, entry2: Dict) -> bool:
-        """Determine if two entries cover the same story."""
-        # Extract titles without source info
-        title1 = entry1.get('title', '').split(' - ')[0].lower()
-        title2 = entry2.get('title', '').split(' - ')[0].lower()
-
-        # Compare core story content
-        similarity = SequenceMatcher(None, title1, title2).ratio()
-
-        # Use a stricter similarity threshold for important stories
-        threshold = 0.6
-        if any(keyword in title1.lower() for keyword in ['breach', 'hack', 'attack']):
-            threshold = 0.7  # Require higher similarity for security incidents
-
-        return similarity > threshold
-
-    def filter_entries(self, entries: List[Dict]) -> List[Dict]:
-        """Filter feed entries preserving only the best coverage."""
-        # Score all entries
-        scored_entries = [(entry, self.calculate_entry_score(entry))
-                          for entry in entries]
-
-        # Sort by score
-        scored_entries.sort(key=lambda x: x[1], reverse=True)
-
-        # Filter similar stories, keeping highest scored version
-        filtered_entries = []
-        for entry, score in scored_entries:
-            if not any(self.are_entries_similar(entry, existing)
-                       for existing in filtered_entries):
-                filtered_entries.append(entry)
-
-        return filtered_entries
-
-
-def filter_news_feed(entries: List[Dict]) -> List[Dict]:
-    """Main function to filter news feed entries."""
-    news_filter = NewsFilter()
-    return news_filter.filter_entries(entries)
-
+import urllib.parse
 
 def convert_entry_published_gmt_to_est(entry_published):
     """Convert GMT timestamp to EST format."""
@@ -146,33 +19,6 @@ def convert_entry_published_gmt_to_est(entry_published):
     fmt = "%m-%d %H:%M EST"
     dateeastern_formatted = dateeastern.strftime(fmt)
     return dateeastern_formatted
-
-
-def filter_headline(headline):
-    """Filter headlines based on security-related keywords."""
-    keywords = [
-        "attack", "incident", "breach", "compromise", "leak", "hack",
-        "infiltration", "exfiltration", "cyber attack", "ransomware",
-        "malware", "phishing", "spear phishing", "denial of service",
-        "DoS", "DDoS", "SQL injection", "cross-site scripting", "XSS",
-        "brute force attack", "zero-day", "APT", "trojan", "botnet",
-        "worm", "spyware", "rootkit", "data breach", "data leak",
-        "personal information compromise", "data theft", "information disclosure",
-        "unauthorized access", "credential theft", "database leak", "PII",
-        "Emotet", "WannaCry", "NotPetya", "Ryuk", "Maze", "Conti",
-        "LockBit", "TrickBot", "REvil", "DarkSide", "exploit",
-        "vulnerability", "CVE", "security hole", "patch", "unpatched system",
-        "vulnerability exploited", "buffer overflow", "privilege escalation",
-        "social engineering", "scam", "identity theft", "fraud", "fake email",
-        "vishing", "smishing", "supply chain attack", "critical infrastructure attack",
-        "industrial control system", "SCADA attack", "cyber extortion",
-        "blackmail", "encryption", "decryptor key", "ransom payment",
-        "darknet", "dark web", "cybersecurity incident", "cyber event",
-        "threat actor", "malicious actor", "state-sponsored attack",
-        "outage", "shutdown", "service disruption", "financial loss",
-        "reputational damage", "operational impact", "stolen credentials"
-    ]
-    return any(keyword.lower() in str(headline).lower() for keyword in keywords)
 
 
 def clean_title(entry) -> str:
@@ -463,39 +309,91 @@ def generate_html_page(entries: List[Dict], output_dir: str = 'dist'):
         f.write(complete_html)
 
 
-def get_recent_entries() -> List[Dict]:
-    """Fetch, filter and sort the past week's cyber headlines (newest first)."""
-    search = "Cyber"
-    rss_url = f"https://news.google.com/rss/search?q={search}&hl=en-US&gl=US&ceid=US:en"
+# Google News searches. "Cyber" alone misses stories whose headline never says
+# "cyber" (e.g. "Microsoft rushes out emergency patch for exploited IIS flaw"),
+# so search the incident words too.
+GOOGLE_QUERIES = [
+    "Cyber", "cyberattack", "ransomware", "data breach", "hackers",
+    'zero-day OR "actively exploited"', "vulnerability exploited", "CVE",
+]
 
-    now = datetime.now()
-    # Google News sometimes hands GitHub's servers an empty or blocked
-    # response, so retry a few times before giving up.
-    for attempt in range(1, 6):
-        feed = feedparser.parse(rss_url, agent="Mozilla/5.0 (compatible; ThisWeekInCyber/1.0)")
+# Security newsrooms, read directly (their feeds carry every story they publish)
+SPECIALIST_FEEDS = {
+    "BleepingComputer": "https://www.bleepingcomputer.com/feed/",
+    "The Record": "https://therecord.media/feed",
+    "SecurityWeek": "https://www.securityweek.com/feed/",
+    "The Hacker News": "https://feeds.feedburner.com/TheHackersNews",
+    "Help Net Security": "https://www.helpnetsecurity.com/feed/",
+    "Krebs on Security": "https://krebsonsecurity.com/feed/",
+    "Dark Reading": "https://www.darkreading.com/rss.xml",
+    "The Register": "https://www.theregister.com/security/headlines.atom",
+    "CyberScoop": "https://cyberscoop.com/feed/",
+}
+
+AGENT = "Mozilla/5.0 (compatible; ThisWeekInCyber/1.0)"
+NUMBER_OF_DAYS = 7
+
+
+def _parse(url, tries=3):
+    """feedparser.parse with retries: Google News sometimes hands GitHub's
+    servers an empty or blocked response."""
+    for attempt in range(1, tries + 1):
+        feed = feedparser.parse(url, agent=AGENT)
         if feed.entries:
-            break
-        print(f"Feed attempt {attempt}: no entries (HTTP {feed.get('status')}, "
-              f"error: {feed.get('bozo_exception')})")
-        if attempt < 5:
-            time.sleep(attempt * 15)
+            return feed.entries
+        print(f"  {url[:80]}: attempt {attempt} no entries "
+              f"(HTTP {feed.get('status')}, error: {feed.get('bozo_exception')})")
+        if attempt < tries:
+            time.sleep(attempt * 10)
+    return []
 
-    recent_entries = []
-    number_of_days = 7
 
-    for entry in feed.entries:
-        if hasattr(entry, 'published_parsed'):
-            published_time = datetime(*entry.published_parsed[:6])
-            if published_time > now - timedelta(days=number_of_days):
-                if filter_headline(entry):
-                    recent_entries.append(entry)
+def _normalise(entry, source_name=None):
+    """Give every entry the shape the rest of the code expects:
+    a source dict and a 'published' string in GMT."""
+    if source_name and not isinstance(entry.get("source"), dict):
+        entry["source"] = {"title": source_name}
+    entry["published"] = time.strftime("%a, %d %b %Y %H:%M:%S GMT", entry.published_parsed)
+    return entry
 
-    # Apply comprehensive filtering
-    recent_entries = filter_news_feed(recent_entries)
-    recent_entries = sorted(recent_entries,
-                            key=lambda entry: entry.published_parsed,
-                            reverse=True)
-    return recent_entries
+
+def _title_key(entry) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", clean_title(entry).lower()).strip()
+
+
+def get_recent_entries() -> List[Dict]:
+    """This week's security headlines from Google News and security newsrooms,
+    exact duplicates removed, newest first. Choosing what matters is curate.py's job."""
+    cutoff = datetime.utcnow() - timedelta(days=NUMBER_OF_DAYS)
+    entries = []
+    for q in GOOGLE_QUERIES:
+        url = ("https://news.google.com/rss/search?q="
+               f"{urllib.parse.quote(q + f' when:{NUMBER_OF_DAYS}d')}&hl=en-US&gl=US&ceid=US:en")
+        found = _parse(url)
+        print(f"Google News '{q}': {len(found)}")
+        entries += found
+        time.sleep(2)  # back-to-back searches get rate-limited (HTTP 429)
+    for name, url in SPECIALIST_FEEDS.items():
+        found = _parse(url, tries=2)
+        print(f"{name}: {len(found)}")
+        entries += [_normalise(e, name) for e in found if e.get("published_parsed")]
+
+    seen, recent = set(), []
+    for entry in entries:
+        if not entry.get("published_parsed"):
+            continue
+        if datetime(*entry.published_parsed[:6]) < cutoff:
+            continue
+        _normalise(entry)
+        key = _title_key(entry)
+        if key in seen or entry.link in seen:
+            continue
+        seen.update((key, entry.link))
+        recent.append(entry)
+
+    recent.sort(key=lambda e: e.published_parsed, reverse=True)
+    print(f"{len(recent)} distinct headlines from the past {NUMBER_OF_DAYS} days.")
+    return recent
 
 
 def main():
@@ -505,9 +403,8 @@ def main():
         print("No entries found; leaving the existing page unchanged.")
         return
 
-    from curate import check_articles, curate  # imported here: curate.py imports from this module
-    entries, _ = curate(entries)
-    entries = check_articles(entries)
+    from curate import select_top  # imported here: curate.py imports from this module
+    entries = select_top(entries)
     generate_html_page(entries)
     save_entries(entries)
 

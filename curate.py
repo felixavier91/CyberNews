@@ -3,6 +3,7 @@
 Needs ANTHROPIC_API_KEY. If the key is missing or the call fails for any
 reason, the original list is returned unchanged so the email still goes out.
 """
+import datetime
 import json
 import os
 import re
@@ -13,8 +14,10 @@ import anthropic
 
 from main import clean_title
 
-MODEL = "claude-haiku-5-5"           # filtering: one call over the whole list
+MODEL = "claude-opus-5-5"            # ranking: one call over the whole list, needs judgment
 SUMMARY_MODEL = "claude-haiku-5-5"   # article checks: simple per-article job
+MAX_STORIES = 10                     # stories in the site and the morning email
+SHORTLIST = 16                       # ranked candidates, so article-check drops can be refilled
 
 # List prices in $ per million tokens (Haiku 5.5's rate applies to prompts up to 100K)
 PRICES = {
@@ -57,56 +60,67 @@ class CostTracker:
 COSTS = CostTracker()
 
 INSTRUCTIONS = """\
-You are curating a daily cybersecurity news digest read by a corporate \
-enterprise risk management (ERM) team at an insurance company. Below are this \
-week's headlines from Google News, each with an id, source and publish time.
+You are the editor of a daily cybersecurity briefing read by the enterprise \
+risk management (ERM) team of a large US insurance company. Below are this \
+week's headlines from Google News and security newsrooms (one JSON object \
+per line: id, headline, source, published). Below them is the list of \
+vulnerabilities CISA added to its Known Exploited Vulnerabilities catalog this \
+week.
 
-The readers only want tangible incidents: something specific that actually \
-happened to a named organization, sector, system or group of people. Keep a \
-headline only if it reports one of these:
-- A specific cyber attack, breach, data leak, ransomware or extortion incident, \
-or outage caused by an attack.
-- A specific named vulnerability that is being exploited or that puts named \
-products or organizations at concrete risk.
-- A concrete action taken over an attack or attackers: arrests, indictments, \
-sanctions, takedowns, fines or lawsuits.
-- A specific attributed campaign by a named threat actor or nation state.
+Pick the {shortlist} most important stories, ranked from most to least important.
 
-Remove everything else, including:
-- Predictions, trends, forecasts and "the future of cyber" pieces.
-- Opinion, commentary, interviews, think pieces and talking points about the \
-cyber ecosystem, AI and security, the skills gap, budgets, and the like.
-- Listicles, tips and how-to guides ("5 things to watch", "how to protect yourself").
-- Surveys, reports and statistics about the threat landscape in general.
-- General policy or regulation talk that isn't tied to a specific incident.
-- Product launches, funding rounds, acquisitions, awards, webinars, events and \
-other promotional pieces.
-- Stock or market commentary, and items where "cyber" means something else \
-(Cyber Monday, Cybertruck).
-- Clickbait and vague teasers that don't say what actually happened.
-- Duplicates: when several headlines cover the same incident, keep only the \
-one from the most credible or most informative source.
+What counts as important, roughly in this order:
+1. Actively exploited vulnerabilities in widely used enterprise products \
+(Microsoft, Cisco, Fortinet, Palo Alto, VMware, Citrix, Ivanti, F5 and the \
+like), especially emergency patches and anything on the CISA list.
+2. Major attacks, breaches, ransomware and extortion incidents at named \
+organizations, above all in insurance, financial services, healthcare, \
+critical infrastructure, government and large technology or cloud providers; \
+bigger scale (people affected, outage, money) ranks higher.
+3. Supply-chain compromises and incidents with knock-on effects across many \
+companies.
+4. Attributed nation-state or criminal campaigns against named targets or \
+sectors.
+5. Concrete law-enforcement or regulatory action over a specific attack: \
+arrests, indictments, sanctions, takedowns, fines, major lawsuits.
 
-Judge from the headline and source only. If a headline doesn't make clear that \
-a specific incident happened, remove it. Give a short reason for every removal."""
+Prefer stories from the last 48 hours. An older story stays only if it is \
+still among the most important of the week or has a new development.
+
+Never pick: predictions, trends, opinion, interviews, listicles, tips, \
+surveys and general statistics, product launches, funding, acquisitions, \
+awards, events, stock-price or earnings stories, policy talk not tied to a \
+specific incident, nominations and hearings, research curiosities with no \
+real-world victims, items where "cyber" means something else (Cyber Monday, \
+Cybertruck), and vague teasers that don't say what happened.
+
+One entry per story: when several headlines cover the same incident or the \
+same vulnerability, pick the single most informative headline from the most \
+credible source (established newsrooms and specialist security press over \
+vendor marketing blogs and aggregators), and give the ids of the others as \
+duplicates.
+
+If fewer than {shortlist} stories qualify, return fewer. Give each pick a \
+one-line reason."""
 
 SCHEMA = {
     "type": "object",
     "properties": {
-        "removed": {
+        "picks": {
             "type": "array",
             "items": {
                 "type": "object",
                 "properties": {
                     "id": {"type": "integer"},
                     "reason": {"type": "string"},
+                    "duplicates": {"type": "array", "items": {"type": "integer"}},
                 },
-                "required": ["id", "reason"],
+                "required": ["id", "reason", "duplicates"],
                 "additionalProperties": False,
             },
         },
     },
-    "required": ["removed"],
+    "required": ["picks"],
     "additionalProperties": False,
 }
 
@@ -198,19 +212,23 @@ def _check_one(client, entry, url) -> str:
     return " ".join("".join(text).split())
 
 
-def check_articles(entries):
-    """Read each article and drop the ones whose body turns out to be clickbait.
+def check_articles(entries, limit=None):
+    """Read each article and drop the ones whose body turns out to be clickbait,
+    stopping once `limit` articles are kept.
 
     Articles Claude can't read stay in on the strength of their headline.
     """
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("ANTHROPIC_API_KEY not set; skipping article checks.")
-        return entries
+        return entries[:limit]
     client = anthropic.Anthropic()
     kept = []
     for entry in entries:
+        if limit and len(kept) >= limit:
+            break
         try:
-            url = publisher_url(entry.get("link", ""))
+            link = entry.get("link", "")
+            url = publisher_url(link) if "news.google.com" in link else link
             verdict = _check_one(client, entry, url) if url else "UNREAD - link not decoded"
         except Exception as e:  # a failed check never blocks the site or email
             verdict = f"UNREAD - {type(e).__name__}: {e}"
@@ -218,7 +236,7 @@ def check_articles(entries):
         if not verdict.startswith("DROP"):
             kept.append(entry)
     COSTS.report("Article checks")
-    return kept or entries
+    return kept or entries[:limit]
 
 
 def summary_parts(entry):
@@ -237,50 +255,81 @@ def _source(entry) -> str:
     return ""
 
 
-def curate(entries):
-    """Return (kept_entries, removed) where removed is [(entry, reason), ...]."""
+def exploited_this_week(days=7):
+    """Lines describing CVEs CISA added to its Known Exploited Vulnerabilities
+    catalog in the past `days` days, or [] if the catalog can't be read."""
+    try:
+        kev = json.loads(_http("https://www.cisa.gov/sites/default/files/feeds/"
+                               "known_exploited_vulnerabilities.json"))
+        since = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+        return [f"{v['dateAdded']} {v['cveID']} {v['vendorProject']} {v['product']}: "
+                f"{v['vulnerabilityName']}"
+                for v in kev["vulnerabilities"] if v["dateAdded"] >= since]
+    except Exception as e:
+        print(f"CISA KEV catalog not read ({type(e).__name__}: {e})")
+        return []
+
+
+def rank(entries):
+    """Claude's shortlist, most important first: [(entry, reason), ...].
+    None if the call fails, so the caller can fall back."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("ANTHROPIC_API_KEY not set; skipping curation.")
-        return entries, []
+        print("ANTHROPIC_API_KEY not set; skipping ranking.")
+        return None
 
     listing = "\n".join(
         json.dumps({"id": i, "headline": clean_title(e), "source": _source(e),
                     "published": e.get("published", "")})
         for i, e in enumerate(entries)
     )
+    kev = "\n".join(exploited_this_week()) or "(catalog unavailable)"
+    prompt = (INSTRUCTIONS.format(shortlist=SHORTLIST)
+              + f"\n\n<headlines>\n{listing}\n</headlines>"
+              + f"\n\n<cisa_known_exploited_added_this_week>\n{kev}\n"
+              + "</cisa_known_exploited_added_this_week>")
 
     try:
         client = anthropic.Anthropic()
-        response = client.beta.messages.create(
+        with client.beta.messages.stream(
             model=MODEL,
-            max_tokens=16000,
+            max_tokens=32000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
             output_config={
                 "effort": "medium",
                 "format": {"type": "json_schema", "schema": SCHEMA},
             },
-            messages=[{"role": "user", "content": f"{INSTRUCTIONS}\n\n<headlines>\n{listing}\n</headlines>"}],
-        )
-        COSTS.add(MODEL, response.usage)
-        COSTS.report("Filtering")
+            messages=[{"role": "user", "content": prompt}],
+        ) as stream:
+            response = stream.get_final_message()
+        COSTS.add(response.model if response.model in PRICES else MODEL, response.usage)
+        COSTS.report("Ranking")
         if response.stop_reason != "end_turn":
-            print(f"Curation stopped early ({response.stop_reason}); sending unfiltered.")
-            return entries, []
+            print(f"Ranking stopped early ({response.stop_reason}).")
+            return None
         text = next(b.text for b in response.content if b.type == "text")
-        removed_ids = {r["id"]: r["reason"] for r in json.loads(text)["removed"]}
-    except Exception as e:  # never let curation block the email
-        print(f"Curation failed ({type(e).__name__}: {e}); sending unfiltered.")
-        return entries, []
+        picks = json.loads(text)["picks"]
+    except Exception as e:  # never let ranking block the email
+        print(f"Ranking failed ({type(e).__name__}: {e}).")
+        return None
 
-    kept = [e for i, e in enumerate(entries) if i not in removed_ids]
-    removed = [(entries[i], reason) for i, reason in removed_ids.items() if 0 <= i < len(entries)]
-    if not kept:
-        print("Curation removed everything; sending unfiltered.")
-        return entries, []
+    shortlist, used = [], set()
+    for p in picks:
+        i = p["id"]
+        if 0 <= i < len(entries) and i not in used:
+            used.add(i)
+            used.update(p.get("duplicates", []))
+            shortlist.append((entries[i], p["reason"]))
+    print(f"Ranking picked {len(shortlist)} of {len(entries)} headlines:")
+    for n, (entry, reason) in enumerate(shortlist, 1):
+        print(f"  {n:2}. [{_source(entry)}] {clean_title(entry)[:90]} -- {reason}")
+    return shortlist
 
-    print(f"Curation kept {len(kept)} of {len(entries)} headlines "
-          f"({response.usage.input_tokens} in / {response.usage.output_tokens} out tokens).")
-    for entry, reason in removed:
-        print(f"  REMOVED [{_source(entry)}] {clean_title(entry)} -- {reason}")
-    return kept, removed
+
+def select_top(entries, limit=MAX_STORIES):
+    """The day's top `limit` stories, most important first."""
+    shortlist = rank(entries)
+    if not shortlist:
+        print(f"Falling back to the {limit} newest headlines.")
+        return entries[:limit]
+    return check_articles([e for e, _ in shortlist], limit=limit)
