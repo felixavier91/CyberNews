@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Night run on the ROG (cyber-news.timer, Sun-Thu 23:00 US Eastern):
+# Night run on the ROG (cyber-news.timer, every night 23:00 US Eastern):
 # rank the week's cyber headlines with Qwen3.8 27B on both cards, then push
 # the new top-10 list and web page. GitHub emails that list at 4 AM.
 # Any failure exits non-zero, so fail-ping sends a Telegram message.
