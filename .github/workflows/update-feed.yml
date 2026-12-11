@@ -9,22 +9,23 @@ on:
         description: 'Optional: send only to these addresses (comma-separated) instead of the full list'
         required: false
         default: ''
-  push:
-    branches:
-      - main              # Also run when we push changes to main branch
+  # No push trigger: the ROG commits the new list every night, and a code
+  # change must never email the whole list by itself.
+
+# The list is built and committed by the ROG at 11 PM US Eastern with a local
+# model (see rog/README.md). This workflow only emails it, at 4 AM.
 
 permissions:
-  contents: write         # lets the job commit the updated website page
+  contents: read
 
-# Don't let two runs overlap and race each other on the push
+# Don't let two runs overlap
 concurrency:
   group: update-feed
   cancel-in-progress: false
 
 # What tasks should be performed?
 jobs:
-  # No digest on Saturday or Sunday (US Eastern): no Claude calls, no site
-  # update, no email. A manual test with email_to set still runs.
+  # No email on Saturday or Sunday (US Eastern). A manual test with email_to set still runs.
   check-day:
     runs-on: ubuntu-latest
     outputs:
@@ -44,14 +45,12 @@ jobs:
     needs: check-day
     if: needs.check-day.outputs.weekday == 'true' || inputs.email_to != ''
     runs-on: ubuntu-latest    # Use a Linux computer to run our code
-    name: Update feed, then send email
+    name: Send email
 
     steps:
       # Step 1: Get our code
       - name: Checkout repository
         uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
 
       # Step 2: Set up Python
       - name: Set up Python
@@ -66,25 +65,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # Step 4: Regenerate the site and push it if anything changed
-      - name: Update website
-        run: |
-          python main.py
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "GitHub Actions Bot"
-          if [[ -n "$(git status --porcelain dist/)" ]]; then
-            git add dist/
-            git commit -m "Update This Week in Cyber feed - $(date +'%Y-%m-%d %H:%M:%S')"
-            git pull --rebase
-            git push
-          else
-            echo "No feed changes."
-          fi
-        env:
-          TZ: 'America/New_York'
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-
-      # Step 5: Always email whatever is latest, updated or not
+      # Step 4: Email the list the ROG built last night
       - name: Send email
         run: python send_email.py
         env:
@@ -94,4 +75,3 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ inputs.email_to || secrets.EMAIL_TO }}
           SITE_URL: ${{ secrets.SITE_URL }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

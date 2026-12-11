@@ -11,6 +11,7 @@ Settings come from environment variables:
   ONLY_AT_HOUR    Optional. Only send if the current US/Eastern hour matches
                   (lets the workflow run at two UTC times to cover daylight saving)
   DRY_RUN         Optional. If set, write email_preview.html instead of sending
+  ALLOW_STALE     Optional. Send even if the list is more than 12 hours old
 """
 import html
 import os
@@ -21,9 +22,10 @@ from email.message import EmailMessage
 
 import pytz
 
-from curate import MAX_STORIES, select_top, summary_parts
-from main import (CURATED_FILE, clean_title, convert_entry_published_gmt_to_est,
-                  get_recent_entries, load_entries)
+from curate import MAX_STORIES, summary_parts
+from main import CURATED_FILE, clean_title, convert_entry_published_gmt_to_est, load_entries
+
+MAX_AGE_HOURS = 12  # the 11 PM list is ~5 h old at 4 AM
 
 
 DISCLAIMER = "Prepared automatically by AI. The code is maintained by Felix Landa (Corporate ERM)."
@@ -85,16 +87,17 @@ def main():
             return
 
     site_url = os.environ.get("SITE_URL", "")
-    if os.path.exists(CURATED_FILE):
-        # main.py already fetched and curated this run's list for the website
-        entries = load_entries()
-    else:
-        entries = get_recent_entries()
-        if entries:
-            entries = select_top(entries)
+    # The ROG builds the list at 11 PM and commits it; this job only sends it.
+    if not os.path.exists(CURATED_FILE):
+        sys.exit(f"{CURATED_FILE} is missing; not sending.")
+    entries, built = load_entries()
+    age_hours = (datetime.now(pytz.utc) - built).total_seconds() / 3600
+    print(f"List built {built:%Y-%m-%d %H:%M} UTC ({age_hours:.1f} h ago), {len(entries)} stories.")
+    if age_hours > MAX_AGE_HOURS and not os.environ.get("ALLOW_STALE"):
+        # Fail the run (GitHub emails the failure) rather than resend an old list
+        sys.exit(f"The list is {age_hours:.0f} hours old: the ROG's 11 PM run didn't happen. Not sending.")
     entries = entries[:MAX_STORIES]
     if not entries:
-        # Fail the run so the missed email shows up in GitHub (and its failure notice)
         sys.exit("No entries found; not sending.")
 
     # Same format as the website's "Last updated" tag

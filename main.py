@@ -6,6 +6,7 @@ import html
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 
@@ -400,8 +401,7 @@ def main():
     entries = get_recent_entries()
     if not entries:
         # Keep the last good page rather than publishing an empty one
-        print("No entries found; leaving the existing page unchanged.")
-        return
+        sys.exit("No entries found; leaving the existing page unchanged.")
 
     from curate import select_top  # imported here: curate.py imports from this module
     entries = select_top(entries)
@@ -409,6 +409,7 @@ def main():
     save_entries(entries)
 
 
+# The night run on the ROG commits this file; the 4 AM email job sends exactly what it holds.
 CURATED_FILE = "curated_entries.json"
 
 
@@ -416,12 +417,17 @@ def save_entries(entries: List[Dict], path: str = CURATED_FILE):
     """Save the curated list so send_email.py emails exactly what the site shows."""
     fields = ("title", "link", "published", "published_parsed", "source", "ai_summary")
     with open(path, "w", encoding="utf-8") as f:
-        json.dump([{k: entry.get(k) for k in fields} for entry in entries], f)
+        json.dump({"built": datetime.now(pytz.utc).isoformat(timespec="seconds"),
+                   "entries": [{k: entry.get(k) for k in fields} for entry in entries]},
+                  f, indent=1)
 
 
-def load_entries(path: str = CURATED_FILE) -> List[Dict]:
+def load_entries(path: str = CURATED_FILE):
+    """(entries, built) where built is the UTC time the list was made."""
     with open(path, encoding="utf-8") as f:
-        return [feedparser.FeedParserDict(e) for e in json.load(f)]
+        data = json.load(f)
+    built = datetime.fromisoformat(data["built"])
+    return [feedparser.FeedParserDict(e) for e in data["entries"]], built
 
 
 if __name__ == "__main__":
