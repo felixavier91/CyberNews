@@ -1,47 +1,6 @@
 {
- "built": "2026-12-11T16:16:44+00:00",
+ "built": "2026-12-12T04:08:38+00:00",
  "entries": [
-  {
-   "title": "CISA orders feds to mitigate exploited Exchange zero-day by Thursday - BleepingComputer",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUkNKY2hDWGJkd0VzeUNrellSdnkwcUNzRXhsZTdQX3hfNkgwSlA0WHZOSFpOM3Rjc3hEeGQ4eV9RdmlZRFZ6NU5mLTNMbndzNzkteEMyT2czdXJZUmRxcmR3a3hFZXZ3WW9nUUFSWk44d19YT3ZMYlZreWppNnRVMjEwWmJpVjdaamVkUmRlMXk0MmlZNk5HanRndm9zM1VDWmpRZjFQelF2a2pOd0RXQWFB0gG3AUFVX3lxTE12OHhlZzFobHNBTWpjOXNVSTVmTXFEOUd5cWxPOHRxOWNTWnZEYjdzNExkUmY2QnpQMVh0RmtJU0YzZ3U2TG9sRmlyajJSeXNRMHNlQWU0VDJKaEd2R1kxbU5UX05LX2tqQTk0VDh2MlRrdlRDWXR5MnFOT1pFdTNLR2t1emRKYWRuUXpkbXRyQWZCYklsMkRkUFcteURqVHJkZ1NBbm5Hb1F4SXlhbVJiWU9XMnBKUQ?oc=5",
-   "published": "Tue, 08 Dec 2026 11:35:20 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    8,
-    11,
-    35,
-    20,
-    1,
-    342,
-    0
-   ],
-   "source": {
-    "href": "https://www.bleepingcomputer.com",
-    "title": "BleepingComputer"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure",
-   "link": "https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704",
-   "published": "Wed, 09 Dec 2026 20:52:52 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    9,
-    20,
-    52,
-    52,
-    2,
-    343,
-    0
-   ],
-   "source": {
-    "title": "The Register"
-   },
-   "ai_summary": null
-  },
   {
    "title": "Cyber insurance giant Munich Re goes offline worldwide after attacks - The Record from Recorded Future News",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81RUVHQ0U3NGY2Wl9aZmdGbHpYY2h2T29EcURWQjlSbXNSWmN6VFFPTEZFQktTYzlQSDhyRG1pSm0xcVh0MGlnQkxMX3daR19zTEh3QzJiNURGcENMWlB0aVYtb0dvUzBB?oc=5",
@@ -64,60 +23,18 @@
    "ai_summary": null
   },
   {
-   "title": "401(k) cyberattack locks millions out of Principal Financial accounts - Insurance Business",
-   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNakhmTmtkNUZYem1qLVYxdE03SnpNQzdtOUJCMUNfbG9EVll3WjhpeC1GTXBnalJjcWpieVplc1JBZkQtOU9KNUptYUhsanU2Zlg5WXV2V3JWZzB6SER5QjNVcnJqR052azhnZ2NWMG03UTBhSUtRSzF1X1F1NjlnR2FabHo2M19DcWE5RnlGUDBpT0FaUGtHZC1fcjV5ckFuU3pUZVduamVaWTdYamp2TnlKTE1XSEtzS2hIdnJ0ZzNfOTk3UjNKTTdSUEtTdw?oc=5",
-   "published": "Fri, 11 Dec 2026 14:29:26 GMT",
+   "title": "Hackers reportedly breach US Cyber Command, target Pentagon - BleepingComputer",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLU1uMjkzbjZMbll0VDdyVDQ0a0x0cUVPU1ZQcjBGUG04R1FDRGlTTW9VR1dvMnlBTUVGMzhfd1NoRGJ6elBLOWhoRVFEbGNoekI1c1lxNEJnQWdQNFAwdGU4S21XYS1DTmUzdklnLTFZYTJRZFVIM19VYWktTDFoWGpoemZyWVlRaXRyeVJQMVNNcGZOM1BEaFZOWF9nRFFTQ1lHdVlwNDB5UdIBrwFBVV95cUxQZVJVS2MtOEh4R2NSM1lIUEJxOW1pcmdZYkJYeE5IaWR1NE04bUZxM3lIZjRTU1ltczZOdTlaTHNINHZSakV6aGMwTFJOVVRCUWNseXVtc2wxTlU0b0QzcDFrczhqbEZXdVo2cGhkMmJrT1FlcGZNN3o4ejZsYlQyYmMzbDk3dWc1dzN0NGRJTGpBYjJUOTgxVENYUFRreFhmYmlZcXczUEFkeHhVNzNF?oc=5",
+   "published": "Fri, 11 Dec 2026 07:04:46 GMT",
    "published_parsed": [
     2026,
     12,
     11,
-    14,
-    29,
-    26,
-    4,
-    345,
-    0
-   ],
-   "source": {
-    "href": "https://www.insurancebusinessmag.com",
-    "title": "Insurance Business"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Microsoft issues emergency fix for critical flaw under active attack - Reuters",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQTk5b2dVSXV3T0loa0xlSkdIQm44T2UwMXppQXVWVGFjdXhLaktUVHd2ekp6S0xvWkZKYmlEaXRmQ1pXbHFFT0J2UXJxMDhGMF8wQklWeC1JcFlLTUpFbktzbnFNLU5oUnQ5czh4Sm1wWDBHYVdSZm1zQ204aVVKSU10YVlKVnppQS1uenc1cEZUcE45MlBobUpsTUlYWVZTaXcyUVljY19vVFlqWnc?oc=5",
-   "published": "Fri, 11 Dec 2026 09:29:07 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    11,
-    9,
-    29,
     7,
     4,
+    46,
+    4,
     345,
-    0
-   ],
-   "source": {
-    "href": "https://www.reuters.com",
-    "title": "Reuters"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Liberty Mutual investigates data breach after hackers email customers - BleepingComputer",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQU5JREVyVWM1WXNSSkdKQ0t3U1dySzZIRFBWMFRlYXFvU09oVm9ySmRnMUdJcDhpVGIxWlR3VVlieHlrSTZUZ0dQbnVva3FzYXZiWG12UDVmS3dDM2FVRUF2dnZVMHhka2EzQ1JpYThOMlJ5blhDU2lmcjZVMWVTLTMxQ005aU9hNEhUcHhrR19ZMEIydzNJMDZLQTk5elJxbWdUOFdzbXVQb0ZKMERCZkVCc2tVNmhJ?oc=5",
-   "published": "Sun, 06 Dec 2026 21:01:30 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    6,
-    21,
-    1,
-    30,
-    6,
-    340,
     0
    ],
    "source": {
@@ -127,63 +44,149 @@
    "ai_summary": null
   },
   {
-   "title": "Hackers reportedly breached two Pentagon networks - Malwarebytes",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTlpzcGpQVFUwS05UcWFUd2pDdmdHV0xldGFKejZybUhhSkZVa0puVGlnUFI3Q2EwVXZoc3hoSjZvcnBvbGhKZGgtQW5ieU45Znk4cUNqaWZJSEM4NmU4dkpnSERUVXVfOW9uU0RKTjItOXluU3o3dS0xSE41b0Racnl0cHdPOE51cEpUTXlQLXNybXRXU0FoRGhn?oc=5",
-   "published": "Fri, 11 Dec 2026 14:52:55 GMT",
+   "title": "CISA orders feds to mitigate exploited Exchange zero-day by Thursday - BleepingComputer",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUkNKY2hDWGJkd0VzeUNrellSdnkwcUNzRXhsZTdQX3hfNkgwSlA0WHZOSFpOM3Rjc3hEeGQ4eV9RdmlZRFZ6NU5mLTNMbndzNzkteEMyT2czdXJZUmRxcmR3a3hFZXZ3WW9nUUFSWk44d19YT3ZMYlZreWppNnRVMjEwWmJpVjdaamVkUmRlMXk0MmlZNk5HanRndm9zM1VDWmpRZjFQelF2a2pOd0RXQWFB0gG3AUFVX3lxTE12OHhlZzFobHNBTWpjOXNVSTVmTXFEOUd5cWxPOHRxOWNTWnZEYjdzNExkUmY2QnpQMVh0RmtJU0YzZ3U2TG9sRmlyajJSeXNRMHNlQWU0VDJKaEd2R1kxbU5UX05LX2tqQTk0VDh2MlRrdlRDWXR5MnFOT1pFdTNLR2t1emRKYWRuUXpkbXRyQWZCYklsMkRkUFcteURqVHJkZ1NBbm5Hb1F4SXlhbVJiWU9XMnBKUQ?oc=5",
+   "published": "Tue, 08 Dec 2026 11:35:20 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    8,
+    11,
+    35,
+    20,
+    1,
+    342,
+    0
+   ],
+   "source": {
+    "href": "https://www.bleepingcomputer.com",
+    "title": "BleepingComputer"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Microsoft fixes NemesIIS, a one-request RCE hitting IIS, SharePoint and Exchange (CVE-2026-142748) - Help Net Security",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMmJnUUIwSWd6Um5yMEt2aWVZTU5WeEUwWE53WVdpRmphbXJoV3lnUDNZaWtSdG9VblY4VTB1UHpMNmZTSy1vSUU1cXlOSHlXUjctdElLY3F5RFYzWU9JamNlLVpEUlNnZkYzSDlwdW9SOFhxNHEwdjZ6Ym9RY01XTXozc0VtVE5lLXpRS1dFcTlUMFpXM0ZLTGJnN1o?oc=5",
+   "published": "Wed, 09 Dec 2026 11:55:49 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    9,
+    11,
+    55,
+    49,
+    2,
+    343,
+    0
+   ],
+   "source": {
+    "href": "https://www.helpnetsecurity.com",
+    "title": "Help Net Security"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Principal Financial Group cyberattack locks millions out of 401(k) accounts for ninth day - InvestmentNews",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQR253X2tfU1Q1VjRpS0dpX2FSd3NkU1g3WEluLVRUbGFzLVBDeFhVMy03eTdwZUxXb3RJd2huUFdrcDhic0hFYzdhc0l2bjRham9iLUtWNTJxYXRMTFB5M1dmSks1X0hSLWpsY3hKYndLc19qWEZ4YXZXWE5PTVFDemF5dk5wQUhja05rRXRrUk1OTEVaZi1QZThXSFIwYW16ei1ab3kza1ZKc3AyVTVsSzg5bHpyVGx0YWVzZUJtODdPVFFIR05yODRKOHJzM2xuWFlUTml5UDJqUTd3dGc?oc=5",
+   "published": "Fri, 11 Dec 2026 11:26:27 GMT",
    "published_parsed": [
     2026,
     12,
     11,
-    14,
-    52,
-    55,
+    11,
+    26,
+    27,
     4,
     345,
     0
    ],
    "source": {
-    "href": "https://www.malwarebytes.com",
-    "title": "Malwarebytes"
+    "href": "https://www.investmentnews.com",
+    "title": "InvestmentNews"
    },
    "ai_summary": null
   },
   {
-   "title": "Cisco Secure Email Gateway remote code execution vuln under active exploit, says CISA",
-   "link": "https://www.theregister.com/patches/2026/12/10/cisco-secure-email-gateway-remote-code-execution-vuln-under-active-exploit-says-cisa/5315861",
-   "published": "Thu, 10 Dec 2026 17:10:00 GMT",
+   "title": "Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS - The Register",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQTHVwRWpQSE53VTZOczI5MWJIYm1wU2tER0hNc1Azck1wSFN5bWNhb2VxN2M5cUlKUWxOYnVKTW1GbmVGcVBBdnRfY3lHVUFuLUkyNHBwSEk2bk5mdnNYekZ0TGxXamRqb2drSjR0d09RN1pleU5Ud1hfMWlXcklocDVUdmVhbmpDODZwZS1QQldnXzk0ckFnLWIzM0QzZUNxRmJPZ0NURm0yTGRBbU9IVnh2UEZIakJwNjRsMTYtelFkMEQtSjVoLUFxWVk0YXR2RURBbWVldHk?oc=5",
+   "published": "Fri, 11 Dec 2026 19:31:02 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    11,
+    19,
+    31,
+    2,
+    4,
+    345,
+    0
+   ],
+   "source": {
+    "href": "https://www.theregister.com",
+    "title": "The Register"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation - The Hacker News",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE92NUUxVkxZR3dLQ1UtVlo0TGs4UktDOHVqc1EwTkpfOWFvV3BPM3Nhbk1SazFHVkdBWklua25jVFV3cVlhdHZQNDlWZGhqdFctMjVJRWt3eC0wZURuWXVsRXlIa0ZnSUtyc3RFT1dmeHRib3cyV2dxdHpB?oc=5",
+   "published": "Thu, 10 Dec 2026 18:44:00 GMT",
    "published_parsed": [
     2026,
     12,
     10,
-    17,
-    10,
+    18,
+    44,
     0,
     3,
     344,
     0
    ],
    "source": {
-    "title": "The Register"
+    "href": "https://thehackernews.com",
+    "title": "The Hacker News"
    },
    "ai_summary": null
   },
   {
-   "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-   "link": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-   "published": "Fri, 11 Dec 2026 09:34:17 GMT",
+   "title": "Liberty Mutual investigates data breach after hackers claim to have stolen and leaked customer information - TechRadar",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQdUoySVdtTHVReVRNMElOUVpzSnY1MzcxQXlqdHpIclVDM3V5Ynh5eDBhTGtXa3JLeVFWS0tCeU9BWEhLVGdlaHlVNGdFM3RJcm5wR3NHNlFNckwxdVRham9MZ1U4dmFrempTQ2VEQmlCQ09aVTZRSVFTSFBQU0JJTmk4X2ktaWJweDh6QUVvOXNnTU9ZNWsyR2tjQUZwMHhrOE1TbVRqUTZnbS1aOFB3eVJxd1hDME5fNEVubHRvT1hZX0JQVmR4VUZBM0ktUlRWVjdMa2tHYnRuaTY5TFE?oc=5",
+   "published": "Mon, 07 Dec 2026 16:36:24 GMT",
    "published_parsed": [
     2026,
     12,
-    11,
-    9,
-    34,
-    17,
-    4,
-    345,
+    7,
+    16,
+    36,
+    24,
+    0,
+    341,
     0
    ],
    "source": {
-    "title": "BleepingComputer"
+    "href": "https://www.techradar.com",
+    "title": "TechRadar"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Attackers exploit Cisco Secure Email Gateway flaw that enables root access (CVE-2026-131530) - Help Net Security",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPVHVuSm0tU24yM0ZMWGR0djRHNDlKUzRqbVgtRWl4dEdjY3drNHVFeEJYanBXNnFrWVNIamR2NEpaMDFTcjF1U0FHWW9NcnVodm5oelhMQUhNVDVNaWUzTVo5ZnQxVm5ZTGpRZE00N21UbnR1amxrbUM3d2RWMUgxWHoxUmQ3S3N3VTdOME5VejlHYWoySDRF?oc=5",
+   "published": "Thu, 10 Dec 2026 10:33:53 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    10,
+    10,
+    33,
+    53,
+    3,
+    344,
+    0
+   ],
+   "source": {
+    "href": "https://www.helpnetsecurity.com",
+    "title": "Help Net Security"
    },
    "ai_summary": null
   },
