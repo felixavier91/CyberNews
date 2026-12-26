@@ -13,7 +13,7 @@ import time
 import urllib.request
 
 from main import clean_title
-from strict import trusted, NOT_NEWS, unexploited, EDITOR, EDIT_SCHEMA   # same rules as the live Cyber board
+from strict import trusted, NOT_NEWS, EDITOR_EMAIL, EDIT_SCHEMA   # board's rules, relaxed editor
 
 OLLAMA = os.environ.get("CYBER_OLLAMA", "http://127.0.0.1:11437")  # door that starts the both-cards Ollama
 MODEL = os.environ.get("CYBER_MODEL", "qwen3.8-fast:27b")
@@ -237,16 +237,11 @@ def select_top(entries, limit=MAX_STORIES):
                       f" -- {p['reason'][:150]}")
         if len(picked) == before:
             break
-    # Code rule: a flaw / patch with no sign of attacks is never a top story (the model invents "exploited")
-    for e in list(picked):
-        if unexploited({"title": clean_title(e), "blurb": ""}):
-            print(f"  dropped (flaw/patch, no exploitation): {clean_title(e)[:90]}")
-            picked.remove(e)
     # Final editor: the same question the live board asks, about the week
     if picked:
         lines = "\n".join(json.dumps({"id": f"S{i}", "headline": clean_title(e), "source": _source(e)}, ensure_ascii=False)
                           for i, e in enumerate(picked))
-        prompt = EDITOR.format(stories=lines, when="this week",
+        prompt = EDITOR_EMAIL.format(stories=lines, when="this week",
                                where="It sends a weekly-window briefing by email that must list only the week's genuinely significant stories, never filler.")
         print("  Editor check")
         verdict = {a["id"]: a for a in _ask(prompt, EDIT_SCHEMA, think=True, keep_alive=0)["answers"]}

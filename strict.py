@@ -55,18 +55,32 @@ READER = (   # same words as curate.READER (kept here so curate.py can import th
     "You are the editor of a daily cybersecurity briefing read by the enterprise "
     "risk management (ERM) team of a large US insurance company.")
 
+# Felix 12-26: the BOARD is top quality only ("only the realest, truest, most impactful news");
+# the EMAIL may be more relaxed and cast a wider net. Two editors, same answer format.
 EDITOR = READER + """ You are its editor-in-chief. {where} Clutter makes the \
 reader stop trusting it. For each story below answer one question strictly: would the \
 CISO or chief risk officer of a large US insurance company be annoyed NOT to \
 have heard about it {when}, because colleagues or leadership will be talking \
-about it? Typical yes: a breach at a household-name company, a big financial \
-firm or a major government agency (e.g. the Postal Service), a mass-exploited \
-enterprise flaw, a zero-day exploited in attacks in a platform every company \
-runs (Windows, Apple iOS/macOS, Chrome, Android, major cloud services), a crippling ransomware outage, a major \
-supply-chain or nation-state attack, a landmark law-enforcement action. Typical \
-no: small or little-known victims, regional stories without wider impact, \
-features and analysis, research findings, follow-ups, anything merely \
-interesting. When unsure, answer no.
+about it? Only the most impactful news qualifies. Typical yes: a breach at a \
+household-name company or a big financial firm or insurer, a mass-exploited \
+enterprise flaw, a crippling ransomware outage, a major supply-chain or \
+nation-state attack, a landmark law-enforcement action. Typical no: small or \
+little-known victims, regional stories without wider impact, features and \
+analysis, research findings, follow-ups, single-platform bugs, vague claims, \
+anything merely interesting. When unsure, answer no.
+
+{stories}"""
+
+EDITOR_EMAIL = READER + """ You are its editor. {where} For each story below \
+answer: is it a real, confirmed development that the ERM team would \
+reasonably want to know about {when}? Yes: breaches or ransomware at \
+household-name companies, financial firms, insurers, healthcare systems or \
+government agencies (e.g. the Postal Service); zero-days or flaws exploited in \
+attacks in widely used products or platforms (Windows, Apple, Chrome, Android, \
+enterprise software, cloud services); supply-chain and nation-state campaigns \
+against named targets; notable arrests, indictments, takedowns, sanctions or \
+fines. No: small or little-known victims, filler, features and trend pieces \
+with no specific incident, research curiosities, vague teasers, opinion.
 
 {stories}"""
 EDIT_SCHEMA = {"type": "object", "required": ["answers"], "properties": {"answers": {"type": "array", "items": {
