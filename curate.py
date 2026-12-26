@@ -13,6 +13,7 @@ import time
 import urllib.request
 
 from main import clean_title
+from strict import trusted, NOT_NEWS, unexploited, EDITOR, EDIT_SCHEMA   # same rules as the live Cyber board
 
 OLLAMA = os.environ.get("CYBER_OLLAMA", "http://127.0.0.1:11437")  # door that starts the both-cards Ollama
 MODEL = os.environ.get("CYBER_MODEL", "qwen3.8-fast:27b")
@@ -47,10 +48,19 @@ research curiosities with no real-world victims, items where "cyber" means \
 something else (Cyber Monday, Cybertruck), vague teasers that don't say what \
 happened, and vendor marketing posts."""
 
+QUALITY = """\
+Quality over quantity (the readers stop trusting a cluttered briefing): small, \
+little-known or local victims (a regional retailer, a council, a school), \
+incidents under ~100,000 people unless the victim is a major brand, feature or \
+analysis pieces about trends or past campaigns, research findings, and \
+vulnerabilities with no sign of exploitation are NOT top stories."""
+
 PASS1 = READER + """ Score each headline below from 0 to 10 for how much it \
 belongs in tomorrow's briefing.
 
 """ + WHAT_MATTERS + """
+
+""" + QUALITY + """
 
 Recent matters: today is {today}; something from the last 48 hours scores \
 higher than the same kind of story from earlier in the week.
@@ -64,8 +74,9 @@ PASS2 = READER + """ Below are the best candidate headlines of the past week \
 (one JSON object per line) and the vulnerabilities CISA added to its Known \
 Exploited Vulnerabilities catalog this week. Today is {today}.
 
-Pick exactly {n} different stories, ranked from most to least important. \
-Only return fewer if there truly aren't {n} distinct qualifying stories.
+Pick UP TO {n} different stories, ranked from most to least important, and \
+only stories that clear a high bar: a short list of genuinely significant \
+stories beats a full one. Returning fewer than {n} is expected; never add filler.
 
 Give a balanced briefing: the readers need both the week's most dangerous \
 exploited vulnerabilities AND its most significant attacks and breaches at \
@@ -73,6 +84,8 @@ named organizations. Never fill more than half the list with \
 vulnerabilities, and cover each vulnerability only once.
 
 """ + WHAT_MATTERS + """
+
+""" + QUALITY + """
 
 Prefer stories from the last 48 hours. An older story stays only if it is \
 still among the most important of the week or has a new development.
@@ -133,8 +146,15 @@ def _ask(prompt, schema, think, keep_alive="10m"):
         "messages": [{"role": "user", "content": prompt}],
     }
     start = time.time()
-    text = _http(f"{OLLAMA}/api/chat", json.dumps(body).encode(),
-                 {"Content-Type": "application/json"}, timeout=1200)
+    for attempt in range(1, 4):   # 12-23: one HTTP 500 from the model server killed the whole night run
+        try:
+            text = _http(f"{OLLAMA}/api/chat", json.dumps(body).encode(),
+                         {"Content-Type": "application/json"}, timeout=1200)
+            break
+        except Exception as e:
+            if attempt == 3: raise
+            print(f"    model call failed ({type(e).__name__}: {e}); retrying in {60 * attempt} s")
+            time.sleep(60 * attempt)
     reply = json.loads(text)
     print(f"    {time.time() - start:.0f} s, {reply.get('prompt_eval_count')} in / "
           f"{reply.get('eval_count')} out tokens")
@@ -168,6 +188,11 @@ def select_top(entries, limit=MAX_STORIES):
     local model can't be reached, so the nightly job fails loudly."""
     today = datetime.date.today().strftime("%a, %d %b %Y")
 
+    # Same gate as the live board: reputable outlets only, no roundups / podcasts / listicles
+    before = len(entries)
+    entries = [e for e in entries if trusted(_source(e)) and not NOT_NEWS.search(clean_title(e))]
+    print(f"  {len(entries)} of {before} headlines from reputable outlets and not roundups/podcasts/listicles")
+
     # Pass 1: score everything in batches
     scores = {}
     for start in range(0, len(entries), BATCH):
@@ -188,7 +213,7 @@ def select_top(entries, limit=MAX_STORIES):
     # Pass 2: rank the finalists, one per story
     kev = "\n".join(exploited_this_week()) or "(catalog unavailable)"
     picked, used = [], set()
-    for round_ in range(1, 4):   # Qwen tends to stop early; ask for the rest, up to 3 rounds
+    for round_ in range(1, 2):   # one round: asking again for "the rest" only pushed filler in (12-26)
         missing = limit - len(picked)
         if missing <= 0:
             break
@@ -200,7 +225,7 @@ def select_top(entries, limit=MAX_STORIES):
                        "from each other (no other headline about the same incident or "
                        "vulnerability):\n" + _listing(entries, [entries.index(e) for e in picked]))
         print(f"  Pass 2, round {round_}: picking {missing}")
-        answer = _ask(prompt, PASS2_SCHEMA, think=True, keep_alive=0 if round_ == 3 else "10m")
+        answer = _ask(prompt, PASS2_SCHEMA, think=True)
         print(f"  Model returned {len(answer['picks'])} picks.")
         before = len(picked)
         for p in answer["picks"]:
@@ -212,9 +237,28 @@ def select_top(entries, limit=MAX_STORIES):
                       f" -- {p['reason'][:150]}")
         if len(picked) == before:
             break
+    # Code rule: a flaw / patch with no sign of attacks is never a top story (the model invents "exploited")
+    for e in list(picked):
+        if unexploited({"title": clean_title(e), "blurb": ""}):
+            print(f"  dropped (flaw/patch, no exploitation): {clean_title(e)[:90]}")
+            picked.remove(e)
+    # Final editor: the same question the live board asks, about the week
+    if picked:
+        lines = "\n".join(json.dumps({"id": f"S{i}", "headline": clean_title(e), "source": _source(e)}, ensure_ascii=False)
+                          for i, e in enumerate(picked))
+        prompt = EDITOR.format(stories=lines, when="this week",
+                               where="It sends a weekly-window briefing by email that must list only the week's genuinely significant stories, never filler.")
+        print("  Editor check")
+        verdict = {a["id"]: a for a in _ask(prompt, EDIT_SCHEMA, think=True, keep_alive=0)["answers"]}
+        kept = []
+        for i, e in enumerate(picked):
+            v = verdict.get(f"S{i}", {"keep": True, "reason": "no answer: kept"})
+            print(f"  editor {'KEEP' if v['keep'] else 'drop'}: {clean_title(e)[:90]} -- {v['reason'][:140]}")
+            if v["keep"]: kept.append(e)
+        picked = kept
     _unload()
     if not picked:
-        raise RuntimeError("the model picked nothing")
+        print("  Nothing cleared the bar this week: the list is empty (not an error).")
     return picked
 
 
