@@ -1,144 +1,82 @@
 {
- "built": "2026-12-16T04:08:23+00:00",
+ "built": "2026-12-27T04:05:59+00:00",
  "entries": [
   {
-   "title": "Hackers exploited Microsoft flaw to target federal, state and local agencies, security firms say - AP News",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPckN2WGhhY29qZWkzSDMyWktFbTBabjhCV0hYeXlKc1N1VVhqTVg3NmJzRlJ1b3VPYnJ0bDVWYjVMWHdRT003VUkya2JPMTJ3MGJ1Mk5YTElQNFpZNi1rNFdjOHAyeDh6ZGlvRDlERWJ4aXFOdVpQdUtyNE9wdFI4SWVhd1AyanByNmNDSTFpV1FUc21nXzNmNUpZX3NOa2xBUXA4Wk1JXzBlaFlXNS0tazByRElrU2M?oc=5",
-   "published": "Mon, 14 Dec 2026 23:25:00 GMT",
+   "title": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day - SecurityWeek",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZlFQTnNQYndMeC02YWdYN3lIMVIwOG8xRFhhbHBPMU1sVW9fdzhGWnVvdVdwTWFFZkhrX0dJS3VJYy1EOWVNYVF0dl9LWHFhNWF2d2ZuV01sYlVtdGZWRy1ra0F1VXhQSnRHVjBmOHRmMlJlcHJKZ2p5Uy1NM2hzNXNvV3BDdTBOVVhVRGNiTkFySWhWem9hTlVEckVuanJxbVdr0gGoAUFVX3lxTE9kWmlRckt2UVNyOV96SHVsUmRUYmcxd3ljODVOb0h5U3pfUElSR1FIQkt2VUNUcTN1Qi1ZczdfRUZIX1FZcU5nUU40b0pHTmlmTVc0REJBMHJtV2IyYlBKN21ZYTJ6Q2ViTXdCWVV2YjREOXROT3BVX2NhcThIUjRwc3RQUkZFQnplOXNRQ1Q1QmxPVDlxVS1YVjdaNnctMHRWOTlRcUVlTw?oc=5",
+   "published": "Wed, 23 Dec 2026 09:22:29 GMT",
    "published_parsed": [
     2026,
     12,
-    14,
     23,
-    25,
-    0,
-    0,
-    348,
-    0
-   ],
-   "source": {
-    "href": "https://apnews.com",
-    "title": "AP News"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "MetLife reveals data breach as cyber hacks jump at life insurers - Reuters",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRnZ3Rkp4UW1rQ0ZCWS1qelFidTBkeGE4cGp1Z1BpM0xvcmRUUXdkOXltcU10Mk5Kc3gxc2ZDelpGcWZzbUhEeTZDN3BRZHFFUGF2QnY4QXlyNThxSFdxMjBRRGoycFE2WE9WWndpTVdsRXk1bzFNT3J4X1Z2WnNZTU1BZUxuZlhsdTQ4Z0FramhfMHRKM0oyeFE4Q1NkYTg?oc=5",
-   "published": "Tue, 15 Dec 2026 18:03:39 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    15,
-    18,
-    3,
-    39,
-    1,
-    349,
-    0
-   ],
-   "source": {
-    "href": "https://www.reuters.com",
-    "title": "Reuters"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Allstate investigates AI-driven cyberattacks, sees no material financial impact - Reuters",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOaG1IOFpQTmhZS25Nb28zMGJfY24yQ0lFWklZN1A0ZXBxOHVhc05Yem5sSm9iTWhwczlrdFM5MGw0Z2p4cTV0T0ZvNFBYNHJHNTBvb2hhRHlmVjdGa3pIYmdKcHFuR25kOGtvWGlZVjJBSk9PT0F5ZE03cGw3Z1ZtNnpsSmtTeXhFS3J3aFg5bFo4Z3h5QTZjOGF0WG53Um9nVFg0aXp5cWpNV21XT2w4cjhPLTZIM1dEZDFkeDhNd09vUGFGd0lIdHgxbw?oc=5",
-   "published": "Wed, 16 Dec 2026 00:33:13 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    16,
-    0,
-    33,
-    13,
-    2,
-    350,
-    0
-   ],
-   "source": {
-    "href": "https://www.reuters.com",
-    "title": "Reuters"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Akira ransomware infrastructure crippled by global law enforcement - CSO Online",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYVZNdHNfYkhyY2FIRHFfTmVrRUFBbUFnS1VUeDBWUmM0ZzcwSDRzNFItNk1xWXJQUlF6NUdZcUViVzEtZVpRcTVJTFBXVU9XekRUek5Sd2VCc1N5QkVYNnNOSHRhUUd2T0haMXcyLUpNU09mR0tEejJVcE1tSUNmRGl5NHlhdDh4bW01a0FKWWlPZzhqRU9FMXBaZTUxYnE1SEpySkdDUkhWaFhJeGdZOE5qYw?oc=5",
-   "published": "Tue, 15 Dec 2026 20:56:44 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    15,
-    20,
-    56,
-    44,
-    1,
-    349,
-    0
-   ],
-   "source": {
-    "href": "https://www.csoonline.com",
-    "title": "CSO Online"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Principal Financial restores systems after nearly two-week cyber disruption - Reuters",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONTZQZ2VsOXJ3NEpVRVdMa2FTM1pvWUgzMXc5T1VIM2UySEgzdm1meE1ETTViel9wVFRUNWdLcldwaXdOUmtXbWc3d2l5ZkNiTzZaX2d4V3h3MHFSekxVQ0hWTUd5a05xTVFaRVV2TmpSZUN5NmU0OVN1azJuaWJfeE1TRFgzbnZOcE5SVGx1R05jTnlGYUdvSm1BWU1XV2lMYmVEYTdra0RMMlhyNHpYbVIyc3g5TTRCYXlYN09zbXFpazdIZUVIaWFn?oc=5",
-   "published": "Tue, 15 Dec 2026 18:43:02 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    15,
-    18,
-    43,
-    2,
-    1,
-    349,
-    0
-   ],
-   "source": {
-    "href": "https://www.reuters.com",
-    "title": "Reuters"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Critical VMware vCenter auth-bypass bug exploited to hijack SSO directory and steal secrets",
-   "link": "https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858",
-   "published": "Tue, 15 Dec 2026 22:21:04 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    15,
-    22,
-    21,
-    4,
-    1,
-    349,
-    0
-   ],
-   "source": {
-    "title": "The Register"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks - BleepingComputer",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNV05ORjV6enJaY1NRN2FFZ1JlSFVVS0tacTRLbFFYNTN4YWxDc2lYNzRLMkRoVUpJWDNVRWRnV1VtZlJlVC1aV1BKY0dvUGpSOVg1MUNIREpQVEZRUndUM2Z1bm1tNDRRMlRaR0p4UzZYdWtyUlYzVkk4QzJzZi1EQURzLXcxT3ZheG1ZRkpnd3FWYVlic2kyWW80Z1pIbDhMNVVBVmJNUXJ0ZmpvYjRR0gG0AUFVX3lxTE1yNzZtM05YRFFmVTlYaG9Jd3ZMTG01aE9NMFdkZlhVTWJUV2tENU4wODFSbFZJN1BOdGl6T3FubkJ1TDRINHJHSXpNVWJvZzkwcV9seFhyOG9BVjF1TnpzNlBlZjZrOEd0YldTOFlyaXFCQkc3TWlSN252UmtjWmV1SzI3aEpUc3NhX0JkbUNubU96RWpnQVB2NkNqNGNENEdQVVF6ZHJnT3RzUGdSMXZaR3VibA?oc=5",
-   "published": "Fri, 11 Dec 2026 09:34:17 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    11,
     9,
+    22,
+    29,
+    2,
+    357,
+    0
+   ],
+   "source": {
+    "href": "https://www.securityweek.com",
+    "title": "SecurityWeek"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Ivanti takes two cloud services offline after hackers steal customer credentials - SiliconANGLE",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYV9wYW9PV25DOU1Sd0RHUVktVldpeHRTajBpRWViR21tYTRGSmJSVzdLTWVGSUFjNGVkRHlHN3gtbFYtQkpjeEZiQXN6eHRuYUFxOVphZ1FtY1FyQk1ZQUJ4dDRYdFBINUdGQmNSR2t0QThneXZzUm9uTmFheUZwUmFTR1VONW9FMHJsVlZJMUVVcUxvVmYwcFVjRnJlNnRHbjZLdTRld2ZlaHc4TTFzSHRYZWd0VmV1?oc=5",
+   "published": "Wed, 23 Dec 2026 21:08:00 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    23,
+    21,
+    8,
+    0,
+    2,
+    357,
+    0
+   ],
+   "source": {
+    "href": "https://siliconangle.com",
+    "title": "SiliconANGLE"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Microsoft warns of unpatched SMB signing vulnerability in Windows - SC Media",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQM0tjTlFMb1RkUXI5bkdRSzlXWE1JNS1aajVsMGQzX1M2YmRoRnVOSmdFN1k3UUR3N3lOUWltMmd1c3l2UkdSdDFjNVRIR1ZieGZ4bm5OUndEdlU3VkUxaVg1RzNsdVJGWm9MX1B3ODlPLU51S09JMmxlUjVjSGlMcHppYS1LR0xBYUJ0dzY5SnZGSzlVRE1WNWlEcw?oc=5",
+   "published": "Thu, 24 Dec 2026 13:19:38 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    24,
+    13,
+    19,
+    38,
+    3,
+    358,
+    0
+   ],
+   "source": {
+    "href": "https://www.scworld.com",
+    "title": "SC Media"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals - BleepingComputer",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTXpTZDhZT3VRWldScWlMYlVMMG1ic0VPbk1lb00ta0J1OHcxWVdMb0N4Z190TXlVN3VoU1NLbGNycEhYQk4zVVB5OTQ3YkZoUG8wQUI1NHQ0eThWWFk2QXlTMFZfeE95T1NTX2Vyc1BBand1QXZHRm45ZUJja3VKdlJteGlrMzAyZnV5Nk93cHRPYmVkSi1pS1VqUW9MZUN5SF9iMVRpcU8zRVRaV1c3VnJlWnpJbEdCZk9yVDkwbDVCd0k0?oc=5",
+   "published": "Sat, 26 Dec 2026 15:32:34 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    26,
+    15,
+    32,
     34,
-    17,
-    4,
-    345,
+    5,
+    360,
     0
    ],
    "source": {
@@ -148,65 +86,128 @@
    "ai_summary": null
   },
   {
-   "title": "Fortinet warns of critical FortiManager flaw exploited in attacks - BleepingComputer",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdWU4Vzh3ZGFXcGFXU2tYaUtVUUg3Mk50dGlCZTlxZVhIVXpfRERxY09yRXdrYUVseHR3NWl2eGVHVjc2RlFMSmNJQzBucmJUbUpuVDNZSUxyaFlWVWthZjhqd0VVQXVOWXhnSVp5MkpHS3lvTTZPN1hvUk1zRnRnS2JrUlpGZ1FXSElFOXRRbkhoc0NMWUpJRk9VbVViTkRrOXlBV1NHNXYtS1pKSnlzUThuc9IBuAFBVV95cUxPQ2labDFCRmxUWFk0TmVRdWJnRFJxSWxOVTZJQnRyS3ZKX2ZTY3hfRUhIbVhzUTVLMDVqODB0ZHVqb3hWN2tHSUpBaTM5MzhWU0lVUFEybDJSa1VxRDFSd0Z1cnJqOXhUc2t4V3ZrSXkxbUkyb3BwRW03dFFRbThoWkdwakxrcWtwM0Fza3pXd1JtdHFsRWFuQWMtbktiWFcybkJUb0N5bVBzR2s3NkVvN1hqaDFQMl9C?oc=5",
-   "published": "Thu, 10 Dec 2026 17:14:11 GMT",
+   "title": "HMRC failed to tell 8.5m taxpayers that hackers stole their data - The Guardian",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOajE0MHlDMkM3Mk1yN1d0RktvMk9uMllNTDcyemdpd1A5Z0U5T1pKY1E3amlwbGY5NUhaN2tGS2FhWlI0MnRBU003cDVJenBBaXJMNldlYkpFUmhUc1hUUGEwMjJYY05HYkgyWE83SEhwZVRNU3I4eVNfdzBxWTJYQkhmZ3BkamtoM1hXLWw4NzMxUnhJ?oc=5",
+   "published": "Tue, 22 Dec 2026 18:22:00 GMT",
    "published_parsed": [
     2026,
     12,
-    10,
+    22,
+    18,
+    22,
+    0,
+    1,
+    356,
+    0
+   ],
+   "source": {
+    "href": "https://www.theguardian.com",
+    "title": "The Guardian"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "US Postal Service tackles cyber incident in wake of hacking group claims - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOU0tDemlUS1NDZU96WDNoSWdzbzcxTUhyZDNCSnFMMVEydDlYZVNDTXVleUxtM2hHNWR5R1BiQ0JBY25BZnVoX0gycmVYWTl5YU1vVGxtdDdxOVdFYVVOZjdRTnhwTUxXYkNhMENUSXpOVHNqYUxxdnBHNHhndU9HWVhmSkl5U1JYdHhrNWhTZmZoRTAteXhCczVCRmZnLUhMN0owdGhFVmlBeTZ5QTFNUg?oc=5",
+   "published": "Mon, 21 Dec 2026 23:40:00 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    21,
+    23,
+    40,
+    0,
+    0,
+    355,
+    0
+   ],
+   "source": {
+    "href": "https://www.reuters.com",
+    "title": "Reuters"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "US unseals indictment unmasking two allegedly key ShinyHunters hackers - Ars Technica",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMmxnaFdJLTVZNGVndnlBMVZ5eGxZZ0d3RlZEQldURUhhekZEWnRydjZrOWZpYlBtdmRSSkxnVk13SWZwVC05TmQ2MThlVEkwYk9pdUgxWjJXZVhDc1JVeWY3UkxibWhucXJjTGFEUDY4Q3ZCeGNsdlNsNW5paUxac1dLWmFuUDVha3hMRm1NU3NaV2hoaDdKeUdrSUFUVWNkc3V4dnpkc2ROdEFrRGVNb3JxRm11Zw?oc=5",
+   "published": "Tue, 22 Dec 2026 19:55:05 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    22,
+    19,
+    55,
+    5,
+    1,
+    356,
+    0
+   ],
+   "source": {
+    "href": "https://arstechnica.com",
+    "title": "Ars Technica"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Apple patches iPhone flaws, including one suspected in targeted attacks - CyberScoop",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUVFDUzVaZmZlT3lHZWtEczdhdlNNckxpU2pKTXJyNXUyN3RWNjJ6RFhvczdUblB4SnJ4RUZKTERiUjRielgtQUQyVHVqSVRzd0h0ZXljRUNvbEFHY255TXVCbHBCRUkwUTlHb0xDbFZ4Z3pzenVSUzM3RWJPZDVON3VodVRuTDc1SFRLRmp0dw?oc=5",
+   "published": "Tue, 22 Dec 2026 17:11:30 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    22,
     17,
-    14,
+    11,
+    30,
+    1,
+    356,
+    0
+   ],
+   "source": {
+    "href": "https://cyberscoop.com",
+    "title": "CyberScoop"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Erie Insurance Discloses Data Breach, Shuts Down Online and App Services - Insurance Journal",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5JYmpGT2w2VWdRZTNWWVU3eE5jcG5fNkFwQkhrLTZpZWE4Q2dUZXNYbVhtUjFKVUpIa3MwNmYtbzNRc0tSSDM2eHJrUXBYeEFyMzVwNXNrNnQ1WDNPUHViT3M5ZFBGaWlRcmRJUVdmcHF4LWJuaG9r?oc=5",
+   "published": "Tue, 22 Dec 2026 15:28:48 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    22,
+    15,
+    28,
+    48,
+    1,
+    356,
+    0
+   ],
+   "source": {
+    "href": "https://www.insurancejournal.com",
+    "title": "Insurance Journal"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Singapore healthcare group targeted in suspected AI hack, over 1 million residents' data potentially breached - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbXJoWWlZaUk5bEliVmd1UHR4algwMWFTeGFSZHJlTUZ5ank2NjVmdUU4OFRxRnA2dXhCWkgwUGlvY1NCNXQwMlhqVzBaYTRLUkhlNnota095UzByemRzYkRNcnY2b0xaVDNyUE92UFVlbU1zeTBwR1ZseUpfMkpyaWlzVDFyX2oyLTFtRnlxSGQyVWtUX0tzNGRxZEdwWlB4cUtwbHc3eFlmZS1ja2hRclhxd3NtbVJ2cDJONVpfWW5PTC1BM2JXM0VyMA?oc=5",
+   "published": "Thu, 24 Dec 2026 17:03:11 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    24,
+    17,
+    3,
     11,
     3,
-    344,
+    358,
     0
    ],
    "source": {
-    "href": "https://www.bleepingcomputer.com",
-    "title": "BleepingComputer"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Palo Alto Networks fixes actively exploited flaw in PAN-OS firewalls - CSO Online",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPY2k5bTZxWnhoZmcwSTFtM0l5dG5jSk5ySWlKSEFyX1Nhd1JCVldmNjZ0Y21PWWxkel9RVEdHck5jeE53Uy1acTBINTV3QTNCSExEVVl0dVA3UU1obHpUMWt6Q1hLQlFEUm1vWjl6VkNTMXBiSXY4WU9wZ3dxcmswYml3NDRzR2hFU1BVbTZUbVJ4Qmd3eTdfRXhWYi1aUFZhZ1A0Q1ZmbW5zWHFzMm1LeDgzRzN3Zw?oc=5",
-   "published": "Fri, 11 Dec 2026 11:23:43 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    11,
-    11,
-    23,
-    43,
-    4,
-    345,
-    0
-   ],
-   "source": {
-    "href": "https://www.csoonline.com",
-    "title": "CSO Online"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Healthcare imaging giant RadNet reports multiple AI-backed cyber intrusions - The Record from Recorded Future News",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1PNDk2RFJfZnlrLW5ZOTZodzA5NjVTMEZoOUJ0STQ1MzNnZGZTODIxOGRxVl9MSjNpeHNNVVJscDI4RFZiUGlrdU81ZWtVZV9hX1h6OHBiRUFMenJyRGQ3RXNUZnJtWWNsQkZyQ1lMOW9RVEJDNjdUdw?oc=5",
-   "published": "Tue, 15 Dec 2026 16:20:37 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    15,
-    16,
-    20,
-    37,
-    1,
-    349,
-    0
-   ],
-   "source": {
-    "href": "https://therecord.media",
-    "title": "The Record from Recorded Future News"
+    "href": "https://www.reuters.com",
+    "title": "Reuters"
    },
    "ai_summary": null
   }
