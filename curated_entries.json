@@ -1,6 +1,27 @@
 {
- "built": "2026-12-28T04:05:48+00:00",
+ "built": "2026-12-29T04:05:11+00:00",
  "entries": [
+  {
+   "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack - BleepingComputer",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZDRuaFMzdTFsZ1RXbzJoSXJTa3lsbVFMVTltenFvQzN0eVRfZU04T0k5dDNMMHZYbVJEcUJQWkJDUzJQb0wtbXg4UWxJZkFyV0hZa3NhUUQyeUtkckRWek1HWW9vNk9lbGNLLXhIYVpvQjVycEJVQ05feWF3Q0ZRdmtwR0hDb1VyZEtVWUxFamp4dHFtS09uS1pLeWJDbXBQV19NZ2gyb0hUcFpndHgyN2RfZVlHRjTSAbwBQVVfeXFMUGZWbDBteEFsX2p5TzBZMnBsV2lvNkVrdTRERllpV1hOMXR0RDhrVkVacE8zUWxzUW9HczFkQ1NkajRsMVdxaXVxaDgyNGUyWFRMb3V3SGdiTnF5VElMUzJuOWtxcTRndl8teU9QZWJ5ZVFab1VlNkRsZnpDQVZmQ0VYUE5kZ2tGQW5mUnJJN2E1R1E3ZEc0WWZXS3BMVXBMZVl5N0xIaXotUnBWaTRMQkdDbVVNZHlyejg3cTM?oc=5",
+   "published": "Tue, 22 Dec 2026 11:11:31 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    22,
+    11,
+    11,
+    31,
+    1,
+    356,
+    0
+   ],
+   "source": {
+    "href": "https://www.bleepingcomputer.com",
+    "title": "BleepingComputer"
+   },
+   "ai_summary": null
+  },
   {
    "title": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day - SecurityWeek",
    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZlFQTnNQYndMeC02YWdYN3lIMVIwOG8xRFhhbHBPMU1sVW9fdzhGWnVvdVdwTWFFZkhrX0dJS3VJYy1EOWVNYVF0dl9LWHFhNWF2d2ZuV01sYlVtdGZWRy1ra0F1VXhQSnRHVjBmOHRmMlJlcHJKZ2p5Uy1NM2hzNXNvV3BDdTBOVVhVRGNiTkFySWhWem9hTlVEckVuanJxbVdr0gGoAUFVX3lxTE9kWmlRckt2UVNyOV96SHVsUmRUYmcxd3ljODVOb0h5U3pfUElSR1FIQkt2VUNUcTN1Qi1ZczdfRUZIX1FZcU5nUU40b0pHTmlmTVc0REJBMHJtV2IyYlBKN21ZYTJ6Q2ViTXdCWVV2YjREOXROT3BVX2NhcThIUjRwc3RQUkZFQnplOXNRQ1Q1QmxPVDlxVS1YVjdaNnctMHRWOTlRcUVlTw?oc=5",
@@ -23,145 +44,44 @@
    "ai_summary": null
   },
   {
-   "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
-   "link": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
-   "published": "Tue, 22 Dec 2026 02:28:11 GMT",
+   "title": "Coinbase Loses Estimated $86 Million in Christmas Day Hack - WSJ",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbW9GVnE0WjFmaGxMek1sYUJOM3h1R0J0Tkt2YkoxSXYwNFZKb1dKOWNqNHlmc0JrTnFKNUpjWGF6ZXM2SHNUOUQxS0FMWGNLRXB0UDNyOUF3bU00b1F5clRzZ0FnUG0wdGlyOFFGYV8zX1pyTWpWRERkQ0s3Y0R3UEJaS2lRdk03SUpMLUJ3TkRucWVFMXVEWE9SZw?oc=5",
+   "published": "Mon, 28 Dec 2026 17:31:00 GMT",
    "published_parsed": [
     2026,
     12,
-    22,
-    2,
     28,
-    11,
-    1,
-    356,
-    0
-   ],
-   "source": {
-    "title": "The Hacker News"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals - BleepingComputer",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTXpTZDhZT3VRWldScWlMYlVMMG1ic0VPbk1lb00ta0J1OHcxWVdMb0N4Z190TXlVN3VoU1NLbGNycEhYQk4zVVB5OTQ3YkZoUG8wQUI1NHQ0eThWWFk2QXlTMFZfeE95T1NTX2Vyc1BBand1QXZHRm45ZUJja3VKdlJteGlrMzAyZnV5Nk93cHRPYmVkSi1pS1VqUW9MZUN5SF9iMVRpcU8zRVRaV1c3VnJlWnpJbEdCZk9yVDkwbDVCd0k0?oc=5",
-   "published": "Sat, 26 Dec 2026 15:32:34 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    26,
-    15,
-    32,
-    34,
-    5,
-    360,
-    0
-   ],
-   "source": {
-    "href": "https://www.bleepingcomputer.com",
-    "title": "BleepingComputer"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
-   "link": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
-   "published": "Mon, 21 Dec 2026 23:05:56 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    21,
-    23,
-    5,
-    56,
+    17,
+    31,
     0,
-    355,
+    0,
+    362,
     0
    ],
    "source": {
-    "title": "Krebs on Security"
+    "href": "https://www.wsj.com",
+    "title": "WSJ"
    },
    "ai_summary": null
   },
   {
-   "title": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
-   "link": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-   "published": "Thu, 24 Dec 2026 06:32:03 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    24,
-    6,
-    32,
-    3,
-    3,
-    358,
-    0
-   ],
-   "source": {
-    "title": "The Hacker News"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk",
-   "link": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/",
-   "published": "Wed, 23 Dec 2026 11:49:58 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    23,
-    11,
-    49,
-    58,
-    2,
-    357,
-    0
-   ],
-   "source": {
-    "title": "SecurityWeek"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "USPS confirms cyberattack after extortion group claims theft of customer, employee data - CyberScoop",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNUdSUEZvZUUzaDQ4LUtXTlNvRkM3Vll4NEJFRHJucHR6RkVJdU5lY2dHRkZBdUJsU0REbm9WbDFyTUtzX1M3MFlIbHVIZjBabFJsNDJMVVdnSzQxS19rM2dHRzBXRTk2R2RzSzl2OEt3QnhTcU9hLUh4a3lBS2E5YVZnVkhEeE1KZ2l3NksxZw?oc=5",
-   "published": "Tue, 22 Dec 2026 17:51:08 GMT",
+   "title": "Erie Insurance Discloses Data Breach, Shuts Down Online and App Services - Insurance Journal",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5JYmpGT2w2VWdRZTNWWVU3eE5jcG5fNkFwQkhrLTZpZWE4Q2dUZXNYbVhtUjFKVUpIa3MwNmYtbzNRc0tSSDM2eHJrUXBYeEFyMzVwNXNrNnQ1WDNPUHViT3M5ZFBGaWlRcmRJUVdmcHF4LWJuaG9r?oc=5",
+   "published": "Tue, 22 Dec 2026 15:28:48 GMT",
    "published_parsed": [
     2026,
     12,
     22,
-    17,
-    51,
-    8,
+    15,
+    28,
+    48,
     1,
     356,
     0
    ],
    "source": {
-    "href": "https://cyberscoop.com",
-    "title": "CyberScoop"
-   },
-   "ai_summary": null
-  },
-  {
-   "title": "KFC Japan warns of data breach affecting up to 17.45 million customers - BleepingComputer",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWlltUTJEdzVMSVRNeUphbzlkWHE4RkZKSmxTUkh4ZWxfSXBmeTJiSmplSjRQcnQ0ZmNQaFdHS2FHOUR3eDQ5b25XLU8tVUJDZnN0N0xKWEJIMXdWRG9yTkJaVEhhSzZlSnFROTZGM1ZTS1VjS0N0TkRWZVBnSmJORkZiT1Y2UlU1ZWZfSW1QUEJyamVuT3c5dkpYU2JZUWhjQUF6RzNoVU1KSTZQZkh5VVJrTG15ZnJq?oc=5",
-   "published": "Thu, 24 Dec 2026 14:00:43 GMT",
-   "published_parsed": [
-    2026,
-    12,
-    24,
-    14,
-    0,
-    43,
-    3,
-    358,
-    0
-   ],
-   "source": {
-    "href": "https://www.bleepingcomputer.com",
-    "title": "BleepingComputer"
+    "href": "https://www.insurancejournal.com",
+    "title": "Insurance Journal"
    },
    "ai_summary": null
   },
@@ -187,23 +107,106 @@
    "ai_summary": null
   },
   {
-   "title": "Vodafone data breach exposes banking details of some UK customers - BleepingComputer",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSTlDRGNrSGQ0NlVaTldtejJnY1IzUDVPRFNpeUR5OWxVN3U0bERhMm9QaFVyVnh2U0RKVW5ISERpSHNaaXplUkl3U1ZuUDNGY2lTMmFEd1RnbXZTS3Bvby16ZEVPTTNKdTRta05DenkyZGhhR3pablhhcDRzejlZYWY1OThNaENLakZqeklqTHRicXE1Vk1xZ1Vya3kyanRYZmJsdEg4Y0hmdS04Nkxrd3c1RQ?oc=5",
-   "published": "Sun, 27 Dec 2026 16:40:59 GMT",
+   "title": "Singapore healthcare group targeted in suspected AI hack, over 1 million residents' data potentially breached - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbXJoWWlZaUk5bEliVmd1UHR4algwMWFTeGFSZHJlTUZ5ank2NjVmdUU4OFRxRnA2dXhCWkgwUGlvY1NCNXQwMlhqVzBaYTRLUkhlNnota095UzByemRzYkRNcnY2b0xaVDNyUE92UFVlbU1zeTBwR1ZseUpfMkpyaWlzVDFyX2oyLTFtRnlxSGQyVWtUX0tzNGRxZEdwWlB4cUtwbHc3eFlmZS1ja2hRclhxd3NtbVJ2cDJONVpfWW5PTC1BM2JXM0VyMA?oc=5",
+   "published": "Thu, 24 Dec 2026 17:03:11 GMT",
    "published_parsed": [
     2026,
     12,
-    27,
-    16,
-    40,
-    59,
-    6,
-    361,
+    24,
+    17,
+    3,
+    11,
+    3,
+    358,
     0
    ],
    "source": {
-    "href": "https://www.bleepingcomputer.com",
-    "title": "BleepingComputer"
+    "href": "https://www.reuters.com",
+    "title": "Reuters"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "USPS confirms cyberattack after extortion group claims theft of customer, employee data - CyberScoop",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNUdSUEZvZUUzaDQ4LUtXTlNvRkM3Vll4NEJFRHJucHR6RkVJdU5lY2dHRkZBdUJsU0REbm9WbDFyTUtzX1M3MFlIbHVIZjBabFJsNDJMVVdnSzQxS19rM2dHRzBXRTk2R2RzSzl2OEt3QnhTcU9hLUh4a3lBS2E5YVZnVkhEeE1KZ2l3NksxZw?oc=5",
+   "published": "Tue, 22 Dec 2026 17:51:08 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    22,
+    17,
+    51,
+    8,
+    1,
+    356,
+    0
+   ],
+   "source": {
+    "href": "https://cyberscoop.com",
+    "title": "CyberScoop"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "U.S. Unseals ShinyHunters Indictment Over Alleged Hacks of More Than 60 Companies - The Hacker News",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSnFLUHFBNldjblZqSS1tY0xrcE1xMy1YZEUwa01ETkJhSlUtV2dxT1hkV0lrRkpEd2dlbzdIaFVXbHdvanhTaEljSmNZTmRLVlFldWVnekJ5elFpQnpDc3dIZ3FQclR5c3VIVGU4dGwyZkN4TmpFUER1c3JHODlsd2RibGU?oc=5",
+   "published": "Tue, 22 Dec 2026 07:33:00 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    22,
+    7,
+    33,
+    0,
+    1,
+    356,
+    0
+   ],
+   "source": {
+    "href": "https://thehackernews.com",
+    "title": "The Hacker News"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+   "link": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+   "published": "Mon, 28 Dec 2026 07:27:09 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    28,
+    7,
+    27,
+    9,
+    0,
+    362,
+    0
+   ],
+   "source": {
+    "title": "SecurityWeek"
+   },
+   "ai_summary": null
+  },
+  {
+   "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public - The Hacker News",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9oemZjYzNtcUNfN0QzVkRWOHJhM3BoTndnd05zQkpQWG9vM1UyQWNzVWNOZnZER28yYzlzd1FBalZPaW5UdF9yMGVTa1ZONnFkU0RqVUdEUzViZmNhMjMyZGk4cVVfZWhtejFVR25zN3BBeFpUWDhsdU9kRQ?oc=5",
+   "published": "Mon, 28 Dec 2026 03:49:00 GMT",
+   "published_parsed": [
+    2026,
+    12,
+    28,
+    3,
+    49,
+    0,
+    0,
+    362,
+    0
+   ],
+   "source": {
+    "href": "https://thehackernews.com",
+    "title": "The Hacker News"
    },
    "ai_summary": null
   }
